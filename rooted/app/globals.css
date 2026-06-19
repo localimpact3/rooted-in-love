@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 93%;
+    --foreground: 30 25% 12%;
+    --muted: 35 20% 88%;
+    --muted-foreground: 30 15% 45%;
+    --border: 35 20% 80%;
+    --primary: 18 50% 52%;
+    --primary-foreground: 40 30% 93%;
+  }
+  * { @apply border-border; }
+  body { background: #f5f0e6; color: #2c2418; -webkit-font-smoothing: antialiased; }
+}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: #c4714b; color: #f5f0e6;
+  padding: 0.875rem 2.25rem;
+  font-family: var(--font-lato, sans-serif);
+  letter-spacing: 0.18em; font-size: 0.65rem; text-transform: uppercase;
+  transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  border: 1px solid #c4714b; cursor: pointer; text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: #2c2418; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary > * { position: relative; z-index: 1; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: #f5f0e6;
+  padding: 0.875rem 2.25rem;
+  font-family: var(--font-lato, sans-serif);
+  letter-spacing: 0.18em; font-size: 0.65rem; text-transform: uppercase;
+  transition: all 0.3s ease; border: 1px solid rgba(245,240,230,0.45);
+  cursor: pointer; text-decoration: none;
+}
+.btn-ghost:hover { background: rgba(245,240,230,0.12); border-color: rgba(245,240,230,0.7); }
+
+.btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: #2c2418;
+  padding: 0.875rem 2.25rem;
+  font-family: var(--font-lato, sans-serif);
+  letter-spacing: 0.18em; font-size: 0.65rem; text-transform: uppercase;
+  transition: all 0.3s ease; border: 1px solid #2c2418;
+  cursor: pointer; text-decoration: none;
+}
+.btn-outline-dark:hover { background: #2c2418; color: #f5f0e6; }
+
+/* ── BLOG CONTENT ─────────────────────────────── */
+.blog-content { font-family: var(--font-lato,sans-serif); line-height:2; font-size:1.05rem; color:#2c2418; }
+.blog-content h3 { font-family:var(--font-playfair,serif); font-size:1.25rem; font-weight:600; margin-top:2.5rem; margin-bottom:0.75rem; }
+.blog-content p { margin-bottom:1.6rem; }
+.blog-content strong { font-weight:700; }
+.blog-content em { font-style:italic; color:#3a3530; }
+
+/* ── CRISIS CALLOUT ───────────────────────────── */
+.crisis-callout {
+  background:#3a3530; color:#f5f0e6;
+  padding:2rem 2.5rem; margin:3rem 0; border-left:3px solid #c4714b;
+  position:relative; overflow:hidden;
+}
+.crisis-callout::before {
+  content:'988'; position:absolute; right:-0.5rem; top:50%; transform:translateY(-50%);
+  font-family:var(--font-playfair,serif); font-size:8rem; font-weight:700;
+  color:rgba(196,113,75,0.07); line-height:1; pointer-events:none;
+}
+.blog-sign-off { font-family:var(--font-dancing,cursive); font-size:1.6rem; color:#7a8f6e; margin-top:2.5rem; }
+
+/* ── GRAIN / TEXTURE ──────────────────────────── */
+.grain { position:relative; }
+.grain::after {
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:2; mix-blend-mode:overlay; opacity:0.045;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── IMAGE HOVER ──────────────────────────────── */
+.img-hover { overflow:hidden; }
+.img-hover img { transition:transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); transform:scale(1.03); }
+.img-hover:hover img { transform:scale(1.1); }
+
+/* ── SECTION LABEL ────────────────────────────── */
+.section-label {
+  font-family:var(--font-lato,sans-serif); font-size:0.62rem;
+  letter-spacing:0.25em; text-transform:uppercase; color:#c4714b;
+  margin-bottom:1.25rem; display:block;
+}
+
+html { scroll-behavior:smooth; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:#f5f0e6; }
+::-webkit-scrollbar-thumb { background:#c4714b; }
